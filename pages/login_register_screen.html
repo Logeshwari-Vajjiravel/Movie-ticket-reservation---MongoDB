@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign In | CineReserve - Premium Movie Experience</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fcinereserv9897back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+</head>
+<body class="bg-background min-h-screen">
+    <!-- Background with cinematic overlay -->
+    <div class="fixed inset-0 z-0">
+        <img src="https://images.unsplash.com/photo-1489599904472-af35ff2c7c3f?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Cinema Background" class="w-full h-full object-cover" loading="lazy" onerror="this.src='https://images.pexels.com/photos/7991579/pexels-photo-7991579.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;" />
+        <div class="absolute inset-0 bg-gradient-to-br from-background via-background/95 to-primary/90"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="relative z-10 bg-primary/80 backdrop-blur-sm border-b border-border">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    <svg class="w-8 h-8 text-accent" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4z"/>
+                    </svg>
+                    <span class="text-2xl font-accent font-semibold text-accent">CineReserve</span>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="movie_listing_screen.html" class="text-text-secondary hover:text-accent transition-colors duration-200">Movies</a>
+                    <a href="theater_selection_screen.html" class="text-text-secondary hover:text-accent transition-colors duration-200">Theaters</a>
+                    <a href="javascript:void(0)" class="text-text-secondary hover:text-accent transition-colors duration-200">Support</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden text-text-primary">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 flex items-center justify-center min-h-screen py-12 px-4">
+        <div class="w-full max-w-md">
+            <!-- Authentication Card -->
+            <div class="bg-surface/90 backdrop-blur-sm rounded-2xl shadow-card border border-border/50 overflow-hidden">
+                <!-- Tab Navigation -->
+                <div class="flex border-b border-border/50">
+                    <button id="loginTab" class="flex-1 py-4 px-6 text-center font-medium text-accent border-b-2 border-accent bg-primary/20 transition-all duration-200">
+                        Sign In
+                    </button>
+                    <button id="registerTab" class="flex-1 py-4 px-6 text-center font-medium text-text-secondary hover:text-accent transition-all duration-200">
+                        Create Account
+                    </button>
+                </div>
+
+                <!-- Login Form -->
+                <div id="loginForm" class="p-8">
+                    <div class="text-center mb-8">
+                        <h1 class="text-2xl font-semibold text-text-primary mb-2">Welcome Back</h1>
+                        <p class="text-text-secondary">Sign in to continue your cinematic journey</p>
+                    </div>
+
+                    <form class="space-y-6">
+                        <!-- Email Field -->
+                        <div>
+                            <label for="loginEmail" class="block text-sm font-medium text-text-primary mb-2">Email Address</label>
+                            <input type="email" id="loginEmail" name="email" placeholder="admin@cinereserve.com" class="input-field w-full" required />
+                        </div>
+
+                        <!-- Password Field -->
+                        <div>
+                            <label for="loginPassword" class="block text-sm font-medium text-text-primary mb-2">Password</label>
+                            <div class="relative">
+                                <input type="password" id="loginPassword" name="password" placeholder="Admin123!" class="input-field w-full pr-12" required />
+                                <button type="button" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-text-secondary hover:text-accent">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Remember Me & Forgot Password -->
+                        <div class="flex items-center justify-between">
+                            <label class="flex items-center">
+                                <input type="checkbox" class="w-4 h-4 text-accent bg-surface border-border rounded focus:ring-accent focus:ring-2" />
+                                <span class="ml-2 text-sm text-text-secondary">Remember me</span>
+                            </label>
+                            <button type="button" id="forgotPasswordBtn" class="text-sm text-accent hover:text-gold-300 transition-colors duration-200">
+                                Forgot password?
+                            </button>
+                        </div>
+
+                        <!-- Sign In Button -->
+                        <button type="submit" class="btn-primary w-full">
+                            <span class="flex items-center justify-center">
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/>
+                                </svg>
+                                Sign In
+                            </span>
+                        </button>
+                    </form>
+
+                    <!-- Divider -->
+                    <div class="my-6 flex items-center">
+                        <div class="flex-1 border-t border-border"></div>
+                        <span class="px-4 text-sm text-text-secondary">or continue with</span>
+                        <div class="flex-1 border-t border-border"></div>
+                    </div>
+
+                    <!-- Social Login Options -->
+                    <div class="space-y-3">
+                        <button type="button" class="w-full flex items-center justify-center px-4 py-3 border border-border rounded-lg bg-surface hover:bg-secondary transition-colors duration-200">
+                            <img src="https://images.unsplash.com/photo-1573804633927-bfcbcd909acd?q=80&w=100&auto=format&fit=crop" alt="Google" class="w-5 h-5 mr-3" onerror="this.src='https://images.pexels.com/photos/270408/pexels-photo-270408.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&dpr=2'; this.onerror=null;" />
+                            <span class="text-text-primary font-medium">Continue with Google</span>
+                        </button>
+                        
+                        <button type="button" class="w-full flex items-center justify-center px-4 py-3 border border-border rounded-lg bg-surface hover:bg-secondary transition-colors duration-200">
+                            <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=100&auto=format&fit=crop" alt="Facebook" class="w-5 h-5 mr-3" onerror="this.src='https://images.pixabay.com/photo/2021/06/15/12/17/facebook-6338507_1280.png?auto=compress&cs=tinysrgb&w=100&h=100&dpr=2'; this.onerror=null;" />
+                            <span class="text-text-primary font-medium">Continue with Facebook</span>
+                        </button>
+                    </div>
+
+                    <!-- Guest Checkout -->
+                    <div class="mt-6 pt-6 border-t border-border">
+                        <button type="button" onclick="window.location.href='movie_listing_screen.html'" class="w-full btn-secondary">
+                            <span class="flex items-center justify-center">
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                                </svg>
+                                Continue as Guest
+                            </span>
+                        </button>
+                        <p class="text-xs text-text-secondary text-center mt-2">Book tickets without creating an account</p>
+                    </div>
+                </div>
+
+                <!-- Register Form (Hidden by default) -->
+                <div id="registerForm" class="p-8 hidden">
+                    <div class="text-center mb-8">
+                        <h1 class="text-2xl font-semibold text-text-primary mb-2">Join CineReserve</h1>
+                        <p class="text-text-secondary">Create your account for the ultimate movie experience</p>
+                    </div>
+
+                    <form class="space-y-6">
+                        <!-- Full Name -->
+                        <div>
+                            <label for="registerName" class="block text-sm font-medium text-text-primary mb-2">Full Name</label>
+                            <input type="text" id="registerName" name="name" placeholder="John Doe" class="input-field w-full" required />
+                        </div>
+
+                        <!-- Email Field -->
+                        <div>
+                            <label for="registerEmail" class="block text-sm font-medium text-text-primary mb-2">Email Address</label>
+                            <input type="email" id="registerEmail" name="email" placeholder="user@example.com" class="input-field w-full" required />
+                        </div>
+
+                        <!-- Password Field -->
+                        <div>
+                            <label for="registerPassword" class="block text-sm font-medium text-text-primary mb-2">Password</label>
+                            <div class="relative">
+                                <input type="password" id="registerPassword" name="password" placeholder="User123!" class="input-field w-full pr-12" required />
+                                <button type="button" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-text-secondary hover:text-accent">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <!-- Password Strength Indicator -->
+                            <div class="mt-2">
+                                <div class="flex space-x-1">
+                                    <div class="h-1 w-1/4 bg-border rounded"></div>
+                                    <div class="h-1 w-1/4 bg-border rounded"></div>
+                                    <div class="h-1 w-1/4 bg-border rounded"></div>
+                                    <div class="h-1 w-1/4 bg-border rounded"></div>
+                                </div>
+                                <p class="text-xs text-text-secondary mt-1">Use 8+ characters with letters, numbers & symbols</p>
+                            </div>
+                        </div>
+
+                        <!-- Terms & Conditions -->
+                        <div class="flex items-start">
+                            <input type="checkbox" id="terms" class="w-4 h-4 text-accent bg-surface border-border rounded focus:ring-accent focus:ring-2 mt-1" />
+                            <label for="terms" class="ml-2 text-sm text-text-secondary">
+                                I agree to the <a href="javascript:void(0)" class="text-accent hover:text-gold-300">Terms of Service</a> and <a href="javascript:void(0)" class="text-accent hover:text-gold-300">Privacy Policy</a>
+                            </label>
+                        </div>
+
+                        <!-- Create Account Button -->
+                        <button type="submit" class="btn-primary w-full">
+                            <span class="flex items-center justify-center">
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
+                                </svg>
+                                Create Account
+                            </span>
+                        </button>
+                    </form>
+
+                    <!-- Social Registration -->
+                    <div class="my-6 flex items-center">
+                        <div class="flex-1 border-t border-border"></div>
+                        <span class="px-4 text-sm text-text-secondary">or sign up with</span>
+                        <div class="flex-1 border-t border-border"></div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <button type="button" class="w-full flex items-center justify-center px-4 py-3 border border-border rounded-lg bg-surface hover:bg-secondary transition-colors duration-200">
+                            <img src="https://images.unsplash.com/photo-1573804633927-bfcbcd909acd?q=80&w=100&auto=format&fit=crop" alt="Google" class="w-5 h-5 mr-3" onerror="this.src='https://images.pexels.com/photos/270408/pexels-photo-270408.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&dpr=2'; this.onerror=null;" />
+                            <span class="text-text-primary font-medium">Sign up with Google</span>
+                        </button>
+                        
+                        <button type="button" class="w-full flex items-center justify-center px-4 py-3 border border-border rounded-lg bg-surface hover:bg-secondary transition-colors duration-200">
+                            <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=100&auto=format&fit=crop" alt="Facebook" class="w-5 h-5 mr-3" onerror="this.src='https://images.pixabay.com/photo/2021/06/15/12/17/facebook-6338507_1280.png?auto=compress&cs=tinysrgb&w=100&h=100&dpr=2'; this.onerror=null;" />
+                            <span class="text-text-primary font-medium">Sign up with Facebook</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Password Recovery Form (Hidden by default) -->
+                <div id="forgotPasswordForm" class="p-8 hidden">
+                    <div class="text-center mb-8">
+                        <h1 class="text-2xl font-semibold text-text-primary mb-2">Reset Password</h1>
+                        <p class="text-text-secondary">Enter your email to receive reset instructions</p>
+                    </div>
+
+                    <form class="space-y-6">
+                        <div>
+                            <label for="resetEmail" class="block text-sm font-medium text-text-primary mb-2">Email Address</label>
+                            <input type="email" id="resetEmail" name="email" placeholder="Enter your email address" class="input-field w-full" required />
+                        </div>
+
+                        <button type="submit" class="btn-primary w-full">
+                            <span class="flex items-center justify-center">
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                </svg>
+                                Send Reset Link
+                            </span>
+                        </button>
+
+                        <button type="button" id="backToLoginBtn" class="w-full text-center text-accent hover:text-gold-300 transition-colors duration-200">
+                            ← Back to Sign In
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Footer Links -->
+            <div class="text-center mt-8">
+                <p class="text-text-secondary text-sm">
+                    © 2025 CineReserve. All Rights Reserved. | 
+                    <a href="javascript:void(0)" class="text-accent hover:text-gold-300">Privacy Policy</a> | 
+                    <a href="javascript:void(0)" class="text-accent hover:text-gold-300">Terms of Service</a>
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <!-- JavaScript for Tab Switching and Form Handling -->
+    <script>
+        // Tab switching functionality
+        const loginTab = document.getElementById('loginTab');
+        const registerTab = document.getElementById('registerTab');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const forgotPasswordForm = document.getElementById('forgotPasswordForm');
+        const forgotPasswordBtn = document.getElementById('forgotPasswordBtn');
+        const backToLoginBtn = document.getElementById('backToLoginBtn');
+
+        loginTab.addEventListener('click', () => {
+            loginTab.classList.add('text-accent', 'border-accent', 'bg-primary/20');
+            loginTab.classList.remove('text-text-secondary');
+            registerTab.classList.add('text-text-secondary');
+            registerTab.classList.remove('text-accent', 'border-accent', 'bg-primary/20');
+            
+            loginForm.classList.remove('hidden');
+            registerForm.classList.add('hidden');
+            forgotPasswordForm.classList.add('hidden');
+        });
+
+        registerTab.addEventListener('click', () => {
+            registerTab.classList.add('text-accent', 'border-accent', 'bg-primary/20');
+            registerTab.classList.remove('text-text-secondary');
+            loginTab.classList.add('text-text-secondary');
+            loginTab.classList.remove('text-accent', 'border-accent', 'bg-primary/20');
+            
+            registerForm.classList.remove('hidden');
+            loginForm.classList.add('hidden');
+            forgotPasswordForm.classList.add('hidden');
+        });
+
+        forgotPasswordBtn.addEventListener('click', () => {
+            forgotPasswordForm.classList.remove('hidden');
+            loginForm.classList.add('hidden');
+            registerForm.classList.add('hidden');
+        });
+
+        backToLoginBtn.addEventListener('click', () => {
+            loginForm.classList.remove('hidden');
+            forgotPasswordForm.classList.add('hidden');
+            registerForm.classList.add('hidden');
+            
+            loginTab.classList.add('text-accent', 'border-accent', 'bg-primary/20');
+            loginTab.classList.remove('text-text-secondary');
+            registerTab.classList.add('text-text-secondary');
+            registerTab.classList.remove('text-accent', 'border-accent', 'bg-primary/20');
+        });
+
+        // Form submission handling
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                // Simulate successful login/registration
+                window.location.href = 'movie_listing_screen.html';
+            });
+        });
+
+        // Password strength indicator (basic implementation)
+        const registerPassword = document.getElementById('registerPassword');
+        if (registerPassword) {
+            registerPassword.addEventListener('input', (e) => {
+                const password = e.target.value;
+                const strengthBars = document.querySelectorAll('#registerForm .h-1');
+                let strength = 0;
+                
+                if (password.length >= 8) strength++;
+                if (/[A-Z]/.test(password)) strength++;
+                if (/[0-9]/.test(password)) strength++;
+                if (/[^A-Za-z0-9]/.test(password)) strength++;
+                
+                strengthBars.forEach((bar, index) => {
+                    if (index < strength) {
+                        bar.classList.remove('bg-border');
+                        if (strength <= 2) bar.classList.add('bg-error');
+                        else if (strength === 3) bar.classList.add('bg-warning');
+                        else bar.classList.add('bg-success');
+                    } else {
+                        bar.classList.add('bg-border');
+                        bar.classList.remove('bg-error', 'bg-warning', 'bg-success');
+                    }
+                });
+            });
+        }
+
+        // Password visibility toggle
+        document.querySelectorAll('button[type="button"]').forEach(button => {
+            if (button.querySelector('svg path[d*="M15 12a3 3 0"]')) {
+                button.addEventListener('click', () => {
+                    const input = button.parentElement.querySelector('input');
+                    if (input.type === 'password') {
+                        input.type = 'text';
+                    } else {
+                        input.type = 'password';
+                    }
+                });
+            }
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

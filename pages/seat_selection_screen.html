@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Select Your Seats | CineReserve - Premium Movie Experience</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fcinereserv9897back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+</head>
+<body class="bg-background min-h-screen">
+    <!-- Header Navigation -->
+    <header class="relative z-50 bg-primary/90 backdrop-blur-sm border-b border-border">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    <svg class="w-8 h-8 text-accent" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4z"/>
+                    </svg>
+                    <span class="text-2xl font-accent font-semibold text-accent">CineReserve</span>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="movie_listing_screen.html" class="text-text-secondary hover:text-accent transition-colors duration-200">Movies</a>
+                    <a href="theater_selection_screen.html" class="text-text-secondary hover:text-accent transition-colors duration-200">Theaters</a>
+                    <a href="javascript:void(0)" class="text-text-secondary hover:text-accent transition-colors duration-200">Support</a>
+                </div>
+
+                <!-- User Menu -->
+                <div class="flex items-center space-x-4">
+                    <button class="text-text-secondary hover:text-accent transition-colors duration-200">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                        </svg>
+                    </button>
+                    <button class="md:hidden text-text-primary">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Progress Indicator -->
+    <section class="bg-surface/50 border-b border-border">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-center space-x-4">
+                <div class="flex items-center text-accent">
+                    <div class="w-8 h-8 bg-accent rounded-full flex items-center justify-center text-primary font-semibold text-sm">1</div>
+                    <span class="ml-2 text-sm font-medium">Movie</span>
+                </div>
+                <div class="w-8 h-0.5 bg-accent"></div>
+                <div class="flex items-center text-accent">
+                    <div class="w-8 h-8 bg-accent rounded-full flex items-center justify-center text-primary font-semibold text-sm">2</div>
+                    <span class="ml-2 text-sm font-medium">Theater</span>
+                </div>
+                <div class="w-8 h-0.5 bg-accent"></div>
+                <div class="flex items-center text-accent">
+                    <div class="w-8 h-8 bg-accent rounded-full flex items-center justify-center text-primary font-semibold text-sm">3</div>
+                    <span class="ml-2 text-sm font-medium">Seats</span>
+                </div>
+                <div class="w-8 h-0.5 bg-border"></div>
+                <div class="flex items-center text-text-secondary">
+                    <div class="w-8 h-8 bg-secondary rounded-full flex items-center justify-center text-text-secondary font-semibold text-sm">4</div>
+                    <span class="ml-2 text-sm font-medium">Payment</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Movie & Theater Info -->
+    <section class="bg-surface/30 border-b border-border">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                <div class="flex items-center space-x-4">
+                    <img src="https://images.unsplash.com/photo-1489599904472-af35ff2c7c3f?q=80&w=100&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Movie Poster" class="w-16 h-24 object-cover rounded-lg" onerror="this.src='https://images.pexels.com/photos/7991579/pexels-photo-7991579.jpeg?auto=compress&cs=tinysrgb&w=100&h=150&dpr=2'; this.onerror=null;" />
+                    <div>
+                        <h1 class="text-xl font-semibold text-text-primary mb-1">Dune: Part Two</h1>
+                        <p class="text-text-secondary text-sm mb-2">PG-13 • 2h 46m • Sci-Fi, Adventure</p>
+                        <div class="flex items-center space-x-4 text-sm">
+                            <span class="text-accent font-medium">AMC Lincoln Square</span>
+                            <span class="text-text-secondary">Screen 1 - IMAX</span>
+                            <span class="text-text-secondary">Today, 7:30 PM</span>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="window.location.href='theater_selection_screen.html'" class="text-accent hover:text-gold-300 transition-colors duration-200 text-sm font-medium">
+                    Change Showtime
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+            <!-- Theater Layout -->
+            <div class="lg:col-span-3">
+                <!-- Screen -->
+                <div class="mb-8">
+                    <div class="relative">
+                        <div class="bg-gradient-to-b from-accent/20 to-transparent h-4 rounded-t-full mb-4"></div>
+                        <div class="text-center">
+                            <div class="inline-block bg-accent/10 border border-accent/30 rounded-full px-6 py-2">
+                                <span class="text-accent font-medium text-sm">IMAX SCREEN</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seat Map -->
+                <div id="seatMap" class="bg-surface/50 rounded-2xl p-6 overflow-x-auto">
+                    <!-- Premium Section -->
+                    <div class="mb-8">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-accent font-medium">Premium Seats</h3>
+                            <span class="text-text-secondary text-sm">$25.00</span>
+                        </div>
+                        <div class="space-y-3">
+                            <!-- Row A -->
+                            <div class="flex items-center justify-center space-x-2">
+                                <span class="text-text-secondary text-sm w-6">A</span>
+                                <div class="flex space-x-2">
+                                    <button class="seat premium available" data-seat="A1" data-price="25.00">1</button>
+                                    <button class="seat premium available" data-seat="A2" data-price="25.00">2</button>
+                                    <button class="seat premium available" data-seat="A3" data-price="25.00">3</button>
+                                    <button class="seat premium available" data-seat="A4" data-price="25.00">4</button>
+                                    <div class="w-8"></div>
+                                    <button class="seat premium available" data-seat="A5" data-price="25.00">5</button>
+                                    <button class="seat premium available" data-seat="A6" data-price="25.00">6</button>
+                                    <button class="seat premium available" data-seat="A7" data-price="25.00">7</button>
+                                    <button class="seat premium available" data-seat="A8" data-price="25.00">8</button>
+                                    <div class="w-8"></div>
+                                    <button class="seat premium available" data-seat="A9" data-price="25.00">9</button>
+                                    <button class="seat premium available" data-seat="A10" data-price="25.00">10</button>
+                                    <button class="seat premium available" data-seat="A11" data-price="25.00">11</button>
+                                    <button class="seat premium available" data-seat="A12" data-price="25.00">12</button>
+                                </div>
+                            </div>
+                            <!-- Row B -->
+                            <div class="flex items-center justify-center space-x-2">
+                                <span class="text-text-secondary text-sm w-6">B</span>
+                                <div class="flex space-x-2">
+                                    <button class="seat premium available" data-seat="B1" data-price="25.00">1</button>
+                                    <button class="seat premium occupied" data-seat="B2" data-price="25.00">2</button>
+                                    <button class="seat premium available" data-seat="B3" data-price="25.00">3</button>
+                                    <button class="seat premium available" data-seat="B4" data-price="25.00">4</button>
+                                    <div class="w-8"></div>
+                                    <button class="seat premium available" data-seat="B5" data-price="25.00">5</button>
+                                    <button class="seat premium available" data-seat="B6" data-price="25.00">6</button>
+                                    <button class="seat premium occupied" data-seat="B7" data-price="25.00">7</button>
+                                    <button class="seat premium occupied" data-seat="B8" data-price="25.00">8</button>
+                                    <div class="w-8"></div>
+                                    <button class="seat premium available" data-seat="B9" data-price="25.00">9</button>
+                                    <button class="seat premium available" data-seat="B10" data-price="25.00">10</button>
+                                    <button class="seat premium available" data-seat="B11" data-price="25.00">11</button>
+                                    <button class="seat premium available" data-seat="B12" data-price="25.00">12</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Standard Section -->
+                    <div class="mb-8">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-text-primary font-medium">Standard Seats</h3>
+                            <span class="text-text-secondary text-sm">$18.00</span>
+                        </div>
+                        <div class="space-y-3">
+                            <!-- Rows C-H -->
+                            <div class="flex items-center justify-center space-x-2">
+                                <span class="text-text-secondary text-sm w-6">C</span>
+                                <div class="flex space-x-2">
+                                    <button class="seat standard available" data-seat="C1" data-price="18.00">1</button>
+                                    <button class="seat standard available" data-seat="C2" data-price="18.00">2</button>
+                                    <button class="seat standard available" data-seat="C3" data-price="18.00">3</button>
+                                    <button class="seat standard available" data-seat="C4" data-price="18.00">4</button>
+                                    <button class="seat standard available" data-seat="C5" data-price="18.00">5</button>
+                                    <div class="w-8"></div>
+                                    <button class="seat standard available" data-seat="C6" data-price="18.00">6</button>
+                                    <button class="seat standard available" data-seat="C7" data-price="18.00">7</button>
+                                    <button class="seat standard available" data-seat="C8" data-price="18.00">8</button>
+                                    <button class="seat standard available" data-seat="C9" data-price="18.00">9</button>
+                                    <button class="seat standard available" data-seat="C10" data-price="18.00">10</button>
+                                    <div class="w-8"></div>
+                                    <button class="seat standard available" data-seat="C11" data-price="18.00">11</button>
+                                    <button class="seat standard available" data-seat="C12" data-price="18.00">12</button>
+                                    <button class="seat standard available" data-seat="C13" data-price="18.00">13</button>
+                                    <button class="seat standard available" data-seat="C14" data-price="18.00">14</button>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-center space-x-2">
+                                <span class="text-text-secondary text-sm w-6">D</span>
+                                <div class="flex space-x-2">
+                                    <button class="seat standard available" data-seat="D1" data-price="18.00">1</button>
+                                    <button class="seat standard available" data-seat="D2" data-price="18.00">2</button>
+                                    <button class="seat standard occupied" data-seat="D3" data-price="18.00">3</button>
+                                    <button class="seat standard occupied" data-seat="D4" data-price="18.00">4</button>
+                                    <button class="seat standard available" data-seat="D5" data-price="18.00">5</button>
+                                    <div class="w-8"></div>
+                                    <button class="seat standard available" data-seat="D6" data-price="18.00">6</button>
+                                    <button class="seat standard available" data-seat="D7" data-price="18.00">7</button>
+                                    <button class="seat standard available" data-seat="D8" data-price="18.00">8</button>
+                                    <button class="seat standard available" data-seat="D9" data-price="18.00">9</button>
+                                    <button class="seat standard available" data-seat="D10" data-price="18.00">10</button>
+                                    <div class="w-8"></div>
+                                    <button class="seat standard available" data-seat="D11" data-price="18.00">11</button>
+                                    <button class="seat standard available" data-seat="D12" data-price="18.00">12</button>
+                                    <button class="seat standard available" data-seat="D13" data-price="18.00">13</button>
+                                    <button class="seat standard available" data-seat="D14" data-price="18.00">14</button>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-center space-x-2">
+                                <span class="text-text-secondary text-sm w-6">E</span>
+                                <div class="flex space-x-2">
+                                    <button class="seat standard available" data-seat="E1" data-price="18.00">1</button>
+                                    <button class="seat standard available" data-seat="E2" data-price="18.00">2</button>
+                                    <button class="seat standard available" data-seat="E3" data-price="18.00">3</button>
+                                    <button class="seat standard available" data-seat="E4" data-price="18.00">4</button>
+                                    <button class="seat standard available" data-seat="E5" data-price="18.00">5</button>
+                                    <div class="w-8"></div>
+                                    <button class="seat standard available" data-seat="E6" data-price="18.00">6</button>
+                                    <button class="seat standard available" data-seat="E7" data-price="18.00">7</button>
+                                    <button class="seat standard available" data-seat="E8" data-price="18.00">8</button>
+                                    <button class="seat standard available" data-seat="E9" data-price="18.00">9</button>
+                                    <button class="seat standard available" data-seat="E10" data-price="18.00">10</button>
+                                    <div class="w-8"></div>
+                                    <button class="seat standard available" data-seat="E11" data-price="18.00">11</button>
+                                    <button class="seat standard available" data-seat="E12" data-price="18.00">12</button>
+                                    <button class="seat standard available" data-seat="E13" data-price="18.00">13</button>
+                                    <button class="seat standard available" data-seat="E14" data-price="18.00">14</button>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-center space-x-2">
+                                <span class="text-text-secondary text-sm w-6">F</span>
+                                <div class="flex space-x-2">
+                                    <button class="seat standard available" data-seat="F1" data-price="18.00">1</button>
+                                    <button class="seat standard available" data-seat="F2" data-price="18.00">2</button>
+                                    <button class="seat standard available" data-seat="F3" data-price="18.00">3</button>
+                                    <button class="seat standard available" data-seat="F4" data-price="18.00">4</button>
+                                    <button class="seat standard available" data-seat="F5" data-price="18.00">5</button>
+                                    <div class="w-8"></div>
+                                    <button class="seat standard available" data-seat="F6" data-price="18.00">6</button>
+                                    <button class="seat standard available" data-seat="F7" data-price="18.00">7</button>
+                                    <button class="seat standard available" data-seat="F8" data-price="18.00">8</button>
+                                    <button class="seat standard available" data-seat="F9" data-price="18.00">9</button>
+                                    <button class="seat standard available" data-seat="F10" data-price="18.00">10</button>
+                                    <div class="w-8"></div>
+                                    <button class="seat standard available" data-seat="F11" data-price="18.00">11</button>
+                                    <button class="seat standard available" data-seat="F12" data-price="18.00">12</button>
+                                    <button class="seat standard available" data-seat="F13" data-price="18.00">13</button>
+                                    <button class="seat standard available" data-seat="F14" data-price="18.00">14</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Accessible Section -->
+                    <div class="mb-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-text-primary font-medium">Accessible Seats</h3>
+                            <span class="text-text-secondary text-sm">$18.00</span>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-center space-x-2">
+                                <span class="text-text-secondary text-sm w-6">G</span>
+                                <div class="flex space-x-2">
+                                    <button class="seat accessible available" data-seat="G1" data-price="18.00">
+                                        <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                        </svg>
+                                    </button>
+                                    <button class="seat accessible available" data-seat="G2" data-price="18.00">
+                                        <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                        </svg>
+                                    </button>
+                                    <div class="w-16"></div>
+                                    <button class="seat accessible available" data-seat="G3" data-price="18.00">
+                                        <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                        </svg>
+                                    </button>
+                                    <button class="seat accessible available" data-seat="G4" data-price="18.00">
+                                        <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                        </svg>
+                                    </button>
+                                    <div class="w-16"></div>
+                                    <button class="seat accessible available" data-seat="G5" data-price="18.00">
+                                        <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                        </svg>
+                                    </button>
+                                    <button class="seat accessible available" data-seat="G6" data-price="18.00">
+                                        <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seat Legend -->
+                <div class="mt-6 bg-surface/30 rounded-xl p-4">
+                    <h4 class="text-text-primary font-medium mb-3">Seat Legend</h4>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-6 h-6 bg-surface border-2 border-text-secondary rounded-md"></div>
+                            <span class="text-text-secondary text-sm">Available</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <div class="w-6 h-6 bg-accent border-2 border-accent rounded-md"></div>
+                            <span class="text-text-secondary text-sm">Selected</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <div class="w-6 h-6 bg-error border-2 border-error rounded-md"></div>
+                            <span class="text-text-secondary text-sm">Occupied</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <div class="w-6 h-6 bg-surface border-2 border-accent rounded-md flex items-center justify-center">
+                                <svg class="w-3 h-3 text-accent" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                </svg>
+                            </div>
+                            <span class="text-text-secondary text-sm">Accessible</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Booking Summary Sidebar -->
+            <div class="lg:col-span-1">
+                <div class="sticky top-8">
+                    <div class="bg-surface rounded-2xl p-6 shadow-card">
+                        <h3 class="text-xl font-semibold text-text-primary mb-6">Booking Summary</h3>
+                        
+                        <!-- Selected Seats -->
+                        <div class="mb-6">
+                            <h4 class="text-text-primary font-medium mb-3">Selected Seats</h4>
+                            <div id="selectedSeats" class="space-y-2 min-h-[60px]">
+                                <p class="text-text-secondary text-sm">No seats selected</p>
+                            </div>
+                        </div>
+
+                        <!-- Pricing Breakdown -->
+                        <div class="border-t border-border pt-4 mb-6">
+                            <div class="space-y-2">
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-text-secondary">Tickets</span>
+                                    <span id="ticketCount" class="text-text-primary">0</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-text-secondary">Subtotal</span>
+                                    <span id="subtotal" class="text-text-primary">$0.00</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-text-secondary">Convenience Fee</span>
+                                    <span class="text-text-primary">$2.50</span>
+                                </div>
+                                <div class="border-t border-border pt-2 mt-2">
+                                    <div class="flex justify-between font-semibold">
+                                        <span class="text-text-primary">Total</span>
+                                        <span id="total" class="text-accent">$0.00</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Actions -->
+                        <div class="space-y-3 mb-6">
+                            <button id="clearSelection" class="w-full btn-secondary text-sm py-2" disabled>
+                                Clear Selection
+                            </button>
+                            <button id="recommendSeats" class="w-full text-accent hover:text-gold-300 transition-colors duration-200 text-sm font-medium">
+                                Recommend Best Seats
+                            </button>
+                        </div>
+
+                        <!-- Continue Button -->
+                        <button id="continueBtn" onclick="window.location.href='booking_summary_screen.html'" class="btn-primary w-full" disabled>
+                            <span class="flex items-center justify-center">
+                                Continue to Payment
+                                <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                                </svg>
+                            </span>
+                        </button>
+
+                        <!-- Timer -->
+                        <div class="mt-4 text-center">
+                            <p class="text-text-secondary text-xs">Seats held for</p>
+                            <div id="timer" class="text-warning font-semibold text-sm">14:59</div>
+                        </div>
+                    </div>
+
+                    <!-- Help Section -->
+                    <div class="mt-6 bg-surface/50 rounded-xl p-4">
+                        <h4 class="text-text-primary font-medium mb-2">Need Help?</h4>
+                        <p class="text-text-secondary text-sm mb-3">Having trouble selecting seats?</p>
+                        <button class="text-accent hover:text-gold-300 transition-colors duration-200 text-sm font-medium">
+                            Contact Support
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Mobile Booking Bar -->
+    <div class="lg:hidden fixed bottom-0 left-0 right-0 bg-surface border-t border-border p-4 z-40">
+        <div class="flex items-center justify-between mb-2">
+            <div>
+                <p class="text-text-secondary text-sm">Total</p>
+                <p id="mobileTotal" class="text-accent font-semibold">$0.00</p>
+            </div>
+            <button id="mobileContinueBtn" onclick="window.location.href='booking_summary_screen.html'" class="btn-primary px-8" disabled>
+                Continue
+            </button>
+        </div>
+        <div class="text-center">
+            <span id="mobileTimer" class="text-warning text-xs font-medium">Seats held for 14:59</span>
+        </div>
+    </div>
+
+    <!-- Seat Selection Styles -->
+    <style>
+        .seat {
+            @apply w-8 h-8 rounded-md border-2 text-xs font-medium transition-all duration-200 flex items-center justify-center;
+        }
+        
+        .seat.available {
+            @apply bg-surface border-text-secondary text-text-secondary hover:border-accent hover:text-accent cursor-pointer;
+        }
+        
+        .seat.selected {
+            @apply bg-accent border-accent text-primary;
+        }
+        
+        .seat.occupied {
+            @apply bg-error border-error text-white cursor-not-allowed;
+        }
+        
+        .seat.premium.available {
+            @apply border-accent/50 text-accent/70 hover:border-accent hover:text-accent;
+        }
+        
+        .seat.premium.selected {
+            @apply bg-accent border-accent text-primary shadow-glow;
+        }
+        
+        .seat.accessible.available {
+            @apply border-accent/50 text-accent/70 hover:border-accent hover:text-accent;
+        }
+        
+        .seat.accessible.selected {
+            @apply bg-accent border-accent text-primary;
+        }
+        
+        @media (max-width: 768px) {
+            .seat {
+                @apply w-6 h-6 text-xs;
+            }
+        }
+    </style>
+
+    <!-- JavaScript for Seat Selection -->
+    <script>
+        let selectedSeats = [];
+        let timer = 15 * 60; // 15 minutes in seconds
+
+        // Initialize seat selection
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeSeatSelection();
+            startTimer();
+        });
+
+        function initializeSeatSelection() {
+            const seats = document.querySelectorAll('.seat.available');
+            
+            seats.forEach(seat => {
+                seat.addEventListener('click', function() {
+                    if (this.classList.contains('occupied')) return;
+                    
+                    const seatId = this.dataset.seat;
+                    const seatPrice = parseFloat(this.dataset.price);
+                    
+                    if (this.classList.contains('selected')) {
+                        // Deselect seat
+                        this.classList.remove('selected');
+                        this.classList.add('available');
+                        selectedSeats = selectedSeats.filter(s => s.id !== seatId);
+                    } else {
+                        // Select seat (limit to 8 seats)
+                        if (selectedSeats.length < 8) {
+                            this.classList.remove('available');
+                            this.classList.add('selected');
+                            selectedSeats.push({
+                                id: seatId,
+                                price: seatPrice,
+                                type: this.classList.contains('premium') ? 'Premium' : 
+                                      this.classList.contains('accessible') ? 'Accessible' : 'Standard'
+                            });
+                        } else {
+                            alert('Maximum 8 seats can be selected');
+                        }
+                    }
+                    
+                    updateBookingSummary();
+                });
+            });
+
+            // Clear selection button
+            document.getElementById('clearSelection').addEventListener('click', function() {
+                clearAllSelections();
+            });
+
+            // Recommend seats button
+            document.getElementById('recommendSeats').addEventListener('click', function() {
+                recommendBestSeats();
+            });
+        }
+
+        function updateBookingSummary() {
+            const selectedSeatsContainer = document.getElementById('selectedSeats');
+            const ticketCount = document.getElementById('ticketCount');
+            const subtotal = document.getElementById('subtotal');
+            const total = document.getElementById('total');
+            const mobileTotal = document.getElementById('mobileTotal');
+            const continueBtn = document.getElementById('continueBtn');
+            const mobileContinueBtn = document.getElementById('mobileContinueBtn');
+            const clearBtn = document.getElementById('clearSelection');
+
+            if (selectedSeats.length === 0) {
+                selectedSeatsContainer.innerHTML = '<p class="text-text-secondary text-sm">No seats selected</p>';
+                ticketCount.textContent = '0';
+                subtotal.textContent = '$0.00';
+                total.textContent = '$0.00';
+                mobileTotal.textContent = '$0.00';
+                continueBtn.disabled = true;
+                mobileContinueBtn.disabled = true;
+                clearBtn.disabled = true;
+                continueBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                mobileContinueBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                clearBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            } else {
+                // Update selected seats display
+                selectedSeatsContainer.innerHTML = selectedSeats.map(seat => `
+                    <div class="flex justify-between items-center text-sm">
+                        <span class="text-text-primary">${seat.id} (${seat.type})</span>
+                        <span class="text-accent">$${seat.price.toFixed(2)}</span>
+                    </div>
+                `).join('');
+
+                // Update pricing
+                const subtotalAmount = selectedSeats.reduce((sum, seat) => sum + seat.price, 0);
+                const convenienceFee = 2.50;
+                const totalAmount = subtotalAmount + convenienceFee;
+
+                ticketCount.textContent = selectedSeats.length;
+                subtotal.textContent = `$${subtotalAmount.toFixed(2)}`;
+                total.textContent = `$${totalAmount.toFixed(2)}`;
+                mobileTotal.textContent = `$${totalAmount.toFixed(2)}`;
+
+                // Enable buttons
+                continueBtn.disabled = false;
+                mobileContinueBtn.disabled = false;
+                clearBtn.disabled = false;
+                continueBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                mobileContinueBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                clearBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+        }
+
+        function clearAllSelections() {
+            selectedSeats.forEach(seat => {
+                const seatElement = document.querySelector(`[data-seat="${seat.id}"]`);
+                if (seatElement) {
+                    seatElement.classList.remove('selected');
+                    seatElement.classList.add('available');
+                }
+            });
+            selectedSeats = [];
+            updateBookingSummary();
+        }
+
+        function recommendBestSeats() {
+            // Clear current selection
+            clearAllSelections();
+            
+            // Recommend center seats in row E (good viewing angle)
+            const recommendedSeats = ['E7', 'E8'];
+            
+            recommendedSeats.forEach(seatId => {
+                const seatElement = document.querySelector(`[data-seat="${seatId}"]`);
+                if (seatElement && seatElement.classList.contains('available')) {
+                    seatElement.click();
+                }
+            });
+        }
+
+        function startTimer() {
+            const timerElement = document.getElementById('timer');
+            const mobileTimerElement = document.getElementById('mobileTimer');
+            
+            const countdown = setInterval(() => {
+                const minutes = Math.floor(timer / 60);
+                const seconds = timer % 60;
+                const timeString = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+                
+                timerElement.textContent = timeString;
+                mobileTimerElement.textContent = `Seats held for ${timeString}`;
+                
+                if (timer <= 0) {
+                    clearInterval(countdown);
+                    alert('Time expired! Please select your seats again.');
+                    window.location.href = 'theater_selection_screen.html';
+                }
+                
+                timer--;
+            }, 1000);
+        }
+
+        // Simulate real-time seat updates
+        function simulateRealTimeUpdates() {
+            setInterval(() => {
+                // Randomly occupy an available seat (simulation)
+                const availableSeats = document.querySelectorAll('.seat.available:not(.selected)');
+                if (availableSeats.length > 0 && Math.random() < 0.1) { // 10% chance
+                    const randomSeat = availableSeats[Math.floor(Math.random() * availableSeats.length)];
+                    randomSeat.classList.remove('available');
+                    randomSeat.classList.add('occupied');
+                    randomSeat.textContent = 'X';
+                }
+            }, 30000); // Every 30 seconds
+        }
+
+        // Start real-time simulation
+        simulateRealTimeUpdates();
+
+        // Handle mobile scroll for seat map
+        const seatMap = document.getElementById('seatMap');
+        let isScrolling = false;
+
+        seatMap.addEventListener('touchstart', () => {
+            isScrolling = true;
+        });
+
+        seatMap.addEventListener('touchend', () => {
+            setTimeout(() => {
+                isScrolling = false;
+            }, 100);
+        });
+
+        // Prevent seat selection while scrolling on mobile
+        document.querySelectorAll('.seat').forEach(seat => {
+            seat.addEventListener('touchend', (e) => {
+                if (isScrolling) {
+                    e.preventDefault();
+                }
+            });
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

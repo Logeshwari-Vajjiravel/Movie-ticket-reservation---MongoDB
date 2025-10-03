@@ -1,0 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Primary Colors */
+  --color-primary: #1A1A1A; /* Theater darkness, sophisticated foundation */
+  --color-secondary: #2D2D2D; /* Subtle depth, content separation */
+  --color-accent: #D4AF37; /* Premium moments, primary actions */
+  
+  /* Background Colors */
+  --color-background: #0F0F0F; /* Deep canvas, maximum poster contrast */
+  --color-surface: #262626; /* Card backgrounds, gentle elevation */
+  
+  /* Text Colors */
+  --color-text-primary: #FFFFFF; /* Clear readability, high contrast */
+  --color-text-secondary: #B3B3B3; /* Supporting information, clear hierarchy */
+  
+  /* Status Colors */
+  --color-success: #4CAF50; /* green-500 - Booking confirmation, positive feedback */
+  --color-warning: #FF9800; /* orange-500 - Limited availability, helpful urgency */
+  --color-error: #F44336; /* red-500 - Clear problems, constructive guidance */
+  
+  /* Border Colors */
+  --color-border: #333333; /* Minimal borders for form inputs */
+  
+  /* Shadow Values */
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.3);
+  --shadow-subtle: 0 2px 8px rgba(0, 0, 0, 0.2);
+  
+  /* Animation Timing */
+  --transition-smooth: 300ms ease-out;
+  --transition-micro: 200ms ease-out;
+}
+
+@layer base {
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    line-height: 1.6;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  
+  .font-accent {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-accent text-primary font-semibold px-6 py-3 rounded-lg transition-all duration-300 hover:bg-opacity-90 hover:shadow-lg;
+  }
+  
+  .btn-secondary {
+    @apply bg-surface text-text-primary border border-border font-medium px-6 py-3 rounded-lg transition-all duration-300 hover:bg-secondary;
+  }
+  
+  .card {
+    @apply bg-surface rounded-lg p-6 shadow-card transition-all duration-300 hover:shadow-lg;
+  }
+  
+  .input-field {
+    @apply bg-surface border border-border text-text-primary px-4 py-3 rounded-lg focus:outline-none focus:border-accent transition-colors duration-200;
+  }
+  
+  .text-gradient {
+    @apply bg-gradient-to-r from-accent to-yellow-400 bg-clip-text text-transparent;
+  }
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all var(--transition-smooth);
+  }
+  
+  .transition-micro {
+    transition: all var(--transition-micro);
+  }
+  
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+  
+  .shadow-subtle {
+    box-shadow: var(--shadow-subtle);
+  }
+}

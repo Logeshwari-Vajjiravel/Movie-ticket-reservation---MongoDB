@@ -1,7 +1,7 @@
-# HTML
+## Description
+This project is a web-based movie ticket booking system that automates the entire ticket reservation process. Users can browse movies, select theatres and showtimes, check real-time seat availability, book tickets, and receive booking confirmation online—no physical theatre visit needed.
 
-A modern HTML project utilizing Tailwind CSS for building responsive web applications with minimal setup.
-
+On the backend, the system stores and manages users, movies, shows, seats, and bookings in a MongoDB database. It demonstrates core DBMS concepts such as data modeling, CRUD operations, indexing, and transaction handling. Admins can manage movies, schedules, and bookings efficiently. In short: fewer queues, fewer errors, more convenience. 
 ## 🚀 Features
 
 - **HTML5** - Modern HTML structure with best practices
